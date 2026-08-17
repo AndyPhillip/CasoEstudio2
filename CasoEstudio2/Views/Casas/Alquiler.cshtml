@@ -1,0 +1,53 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model CasoEstudio2.Models.CasasModel
+
+<div class="row">
+    <div class="col-12 col-lg-6 mx-auto">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="mb-4">Alquiler de Casas</h4>
+
+                @if (ViewBag.Mensaje != null)
+                {
+                    <div class="alert alert-danger text-center">
+                        @ViewBag.Mensaje
+                    </div>
+                }
+
+                <form id="AlquilerForm" asp-action="Alquiler" asp-controller="Casas" method="post">
+
+                    <div class="form-group mb-3">
+                        <label for="IdCasa" class="form-label">Casa</label>
+                        <select id="IdCasa" name="IdCasa" class="form-select" asp-items="@(new SelectList(ViewBag.CasasDisponibles, "IdCasa", "DescripcionCasa"))">
+                            <option value="">Seleccione una casa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="PrecioCasa" class="form-label">Precio Mensual</label>
+                        <input id="PrecioCasa" type="text" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="UsuarioAlquiler" class="form-label">Usuario</label>
+                        <input asp-for="UsuarioAlquiler" type="text" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Alquilar</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script>
+        const casasDisponibles = @Html.Raw(Json.Serialize(ViewBag.CasasDisponibles));
+    </script>
+    <script src="~/js/alquiler.js" asp-append-version="true"></script>
+}

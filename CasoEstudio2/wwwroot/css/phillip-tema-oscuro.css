@@ -1,0 +1,58 @@
+﻿:root {
+    --bs-body-bg: #121212;
+    --bs-body-color: #e0e0e0;
+    --bs-border-color: #2c2c2c;
+}
+
+body {
+    background-color: var(--bs-body-bg);
+}
+
+.card {
+    background-color: #1e1e1e;
+    border: 1px solid #2c2c2c;
+}
+
+.table {
+    --bs-table-bg: #1e1e1e;
+    --bs-table-color: #e0e0e0;
+    --bs-table-border-color: #2c2c2c;
+    --bs-table-striped-bg: #262626;
+    --bs-table-striped-color: #e0e0e0;
+}
+
+.form-control, .form-select {
+    background-color: #1e1e1e;
+    border-color: #2c2c2c;
+    color: #e0e0e0;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #555555;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background-color: #3a3a3a;
+    border-color: #3a3a3a;
+}
+
+.btn-primary:hover {
+    background-color: #505050;
+    border-color: #505050;
+}
+
+.badge-disponible {
+    background-color: #3a3a3a;
+}
+
+.badge-reservada {
+    background-color: #5c5c5c;
+}
+
+.footer {
+    background-color: #1a1a1a;
+    border-color: #2c2c2c !important;
+}

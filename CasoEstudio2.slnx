@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CasoEstudio2/CasoEstudio2.csproj" />
+  <Project Path="CasoEstudio2API/CasoEstudio2API.csproj" />
+</Solution>

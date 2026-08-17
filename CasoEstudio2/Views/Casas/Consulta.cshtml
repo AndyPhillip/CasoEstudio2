@@ -1,0 +1,44 @@
+﻿@model List<CasoEstudio2.Models.CasasModel>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">Consulta de Casas</h4>
+                    <a asp-action="Alquiler" asp-controller="Casas" class="btn btn-primary">Alquilar Casa</a>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Usuario</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.DescripcionCasa</td>
+                                <td>₡@item.PrecioCasa.ToString("N0")</td>
+                                <td>@(item.UsuarioAlquiler ?? "-")</td>
+                                <td>
+                                    <span class="badge @(item.Estado == "Disponible" ? "badge-disponible" : "badge-reservada")">
+                                        @item.Estado
+                                    </span>
+                                </td>
+                                <td>@(item.FechaAlquiler.HasValue ? item.FechaAlquiler.Value.ToString("dd/MM/yyyy") : "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
